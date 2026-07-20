@@ -1,0 +1,80 @@
+@charset "UTF-8"
+
+body {
+    padding: 30px;
+    background-color: rgb(255, 255, 255);
+    color: rgb(255, 255, 255);
+}
+div#interface {
+    width: 800px;
+    height: 1100px;
+    background-color: #ffffff;
+    margin: 0px auto 0px auto;
+}
+header#cabecalho {
+    font-family: 'Calreg', sans-serif;
+    font-size: 12pt;
+    text-align: justify;
+}
+input[type=paci] {
+    width: 450px;
+    height: 15px;
+}
+h1 {
+    font-family: Calibri;
+    font-size: 18pt;
+    text-align: center;
+    margin-bottom: 3px;
+    margin-top: 3px;
+}
+h2 {
+    font-family: Calibri;
+    font-size: 16pt;
+    text-align: center;
+    margin-bottom: 3px;
+    margin-top: 3px;
+}
+p {
+    font-family: Calibri;
+    font-size: 14pt;
+    text-align: justify;
+    margin-bottom: 3px;
+    margin-top: 3px;
+    margin-left: 100px;
+    margin-right: 90px;
+}
+#formulario {
+    padding-left: 100px;
+}
+.c0 {
+    color:#000000
+}
+.c6 {
+    font-weight:600;
+    font-family:"Calibri";
+    font-size: 14pt;
+    text-align: center;
+}
+.c31 {
+    margin-left:107.3pt;
+    padding-top:6.9pt;
+    padding-bottom:0pt;
+    line-height:1.0041666666666667;
+    text-align:center;
+    margin-right:122.2pt
+}
+input#print {
+    position: relative;
+    left: 650px;
+}
+input[type="radio"]:checked + label:before {
+    background-color: #0020d7;
+}
+
+const items = document.getElementsByName("item");
+
+for (let i = 0; i < items.length; i++) {
+    items[i].addEventListener("change", function() {
+        console.log("Item selecionado: " + this.value);
+    });
+}
