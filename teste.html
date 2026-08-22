@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<link rel="stylesheet" type="text/css" href="./Glicosimetro_files/glicosimetro.css">
+
+<title>Glicosímetro</title>
+```
+
+</head>
+
+<body>
+
+```
+<div id="interface">
+
+    <header id="cabecalho">
+
+        <img src="./Glicosimetro_files/topo-novo.jpg"
+             width="800"
+             alt="Cabeçalho">
+
+        <br><br>
+
+        <h1>TERMO PARA DISPENSAÇÃO DE GLICOSÍMETROS</h1>
+
+        <br><br>
+
+        <h2>
+            <label for="menu">Unidade básica de saúde</label>
+
+            <select id="menu" name="menu">
+                <option value="opicao1">PEDRO IZZO</option>
+                <option value="opicao2">DRA ELISABETE IZILDA DULEBA</option>
+                <option value="opicao3">DRA KATIA KOHLER</option>
+                <option value="opicao4">PASTOR JOSÉ ROBERTO ROSSI</option>
+                <option value="opicao5"></option>
+            </select>
+        </h2>
+
+        <br><br>
+
+        <p>
+            Declaro que eu
+            <input
+                type="text"
+                id="nome"
+                name="Paciente"
+                placeholder="Nome Completo"
+            >,
+        </p>
+
+        <br>
+
+        <p>
+            portador do RG
+            <input
+                type="text"
+                id="doc"
+                name="doc"
+                placeholder="RG, CPF ou SUS"
+            >,
+
+            data de nascimento
+
+            <input
+                type="date"
+                id="data-nascimento"
+                name="data-nascimento"
+            >,
+        </p>
+
+        <br>
+
+        <p>e diagnóstico de:</p>
+
+        <br><br>
+
+        <form id="formulario">
+
+            <input
+                type="radio"
+                id="diabeteg"
+                name="diabete"
+                value="diabeteg"
+            >
+            <label for="diabeteg">
+                Diabetes gestacional
+            </label>
+
+            <br><br>
+
+            <input
+                type="radio"
+                id="diabete1"
+                name="diabete"
+                value="diabete1"
+            >
+            <label for="diabete1">
+                Diabetes Tipo I
+            </label>
+
+            <br><br>
+
+            <input
+                type="radio"
+                id="diabete2"
+                name="diabete"
+                value="diabete2"
+            >
+            <label for="diabete2">
+                Diabetes Tipo II (insulino dependente)
+            </label>
+
+            <br><br>
+
+            <input
+                type="radio"
+                id="diabete2n"
+                name="diabete"
+                value="diabete2n"
+            >
+            <label for="diabete2n">
+                Diabetes Tipo II (não insulino dependente)
+            </label>
+
+        </form>
+
+        <br><br><br>
+
+        <p>
+            Estou ciente que o aparelho para controle de glicemia capilar
+            Accu-Check® modelo Guide nº de série:
+
+            <input
+                type="text"
+                id="serial"
+                name="serial"
+                placeholder="Número de série"
+            >
+
+            será fornecido pela prefeitura municipal de Barueri como
+            empréstimo. Me comprometo a zelar pela conservação do aparelho,
+            evitando quedas e outras avarias. O mesmo será devolvido caso
+            não seja utilizado por mim.
+        </p>
+
+        <br><br><br>
+
+        <p>
+            <strong>Assinatura:</strong> ________________________________________________
+        </p>
+
+    </header>
+
+    <br>
+
+    <div id="dataAtualDiv">
+
+        <table>
+            <tbody>
+                <tr>
+                    <td style="width: 30px">
+                        <strong>Barueri:</strong>
+                    </td>
+
+                    <td style="width: 250px" id="dataAtual">
+                        <!-- Data preenchida pelo JavaScript -->
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <br><br>
+
+</div>
+
+<script>
+    // Obter a data atual
+    const dataAtual = new Date();
+
+    // Formatar a data no formato DD/MM/YYYY
+    const dia = String(dataAtual.getDate()).padStart(2, '0');
+    const mes = String(dataAtual.getMonth() + 1).padStart(2, '0');
+    const ano = dataAtual.getFullYear();
+
+    const dataFormatada = `${dia}/${mes}/${ano}`;
+
+    // Atualizar a data na página
+    document.getElementById("dataAtual").textContent = dataFormatada;
+</script>
+```
+
+</body>
+
+</html>
