@@ -27,7 +27,14 @@
         <br><br>
         <p>Declaro que eu <input type="paci" id="nome" name="Paciente" contenteditable="true" placeholder="Nome Completo">,</p>
         <br>
-        <p>portador do RG <input type="number" id="doc" name="doc" placeholder="RG,CPF, SUS">, data de nascimento <input type="date" id="data-atual">,</p>
+        <p>portador do <label for="menu"><label>
+                <select id="menu" name="menu">
+                    <option value="opicao1">CPF</option>
+                    <option value="opicao2">RG</option>
+                    <option value="opicao3">SUS</option>
+                    <option value="opicao5"></option>
+                </select>
+            <input type="number" id="doc" name="doc" placeholder="Números">, data de nascimento <input type="date" id="data-atual">,</p>
         <br>
         <p>e diagnóstico de:</p>
         <br><br><br>
@@ -53,11 +60,7 @@
         <p>Estou ciente que o aparelho para controle de glicemia capilar Accu-Check® modelo Guide nº de série: <input type="number" id="serial" placeholder="Serial Number"> será fornecido pela prefeitura municipal de Barueri como empréstimo. Me comprometo a zelarpela conservação do aparelho evitando quedas e outras avarias. O mesmo será devolvido caso não seja utilizado por mim.</p>
         <br><br><br>
         <p><strong>Assinatura: </strong> ____________________________________________________</p>
-        <!-- 
-        <div>
-            <input id="print" type="button" value="Imprimir" onclick="print()">
-        </div>
-        -->
+        <!--<div><input id="print" type="button" value="Imprimir" onclick="print()"></div>-->
           <div id="dataAtualDiv">
             <table>
               <tbody>
@@ -70,22 +73,18 @@
             <script>
                 // Obter a data atual
                 var dataAtual = new Date();
-                  
                 // Formatar a data no formato desejado (DD/MM/YYYY)
                 var dia = String(dataAtual.getDate()).padStart(2, '0');
                 var mes = String(dataAtual.getMonth() + 1).padStart(2, '0'); // Janeiro é 0!
                 var ano = dataAtual.getFullYear();
-                  
                 // Criar a string formatada
                 var dataFormatada = dia + '/' + mes + '/' + ano;
-                  
                 // Atualizar o conteúdo da célula da tabela
                 document.getElementById("dataAtual").textContent = dataFormatada;
             </script>
           </div>
-        <br><br>
+        <br>
       </div>
-
     </header>
 </div>
 
