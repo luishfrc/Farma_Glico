@@ -1,0 +1,210 @@
+@charset "UTF-8";
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px 0;
+    background-color: #5c5c5e;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+  }
+
+.page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+
+    background-image: url("../image/Image_0003.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0mm 10mm 0 10mm;
+    overflow: hidden;
+}
+
+
+
+/* Efeito de neve */
+/* CAMADA DO EFEITO DE NATAL */
+#efeito-natal {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 99999;
+}
+
+/* FLOCOS DE NEVE */
+.floco {
+    position: absolute;
+    top: -20px;
+    color: #7193f0;
+    opacity: 0.8;
+    animation: cair linear infinite;
+    text-shadow: 0 0 4px #8ab8d8;
+}
+
+@keyframes cair {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* FIOS DOS ENFEITES */
+.fio-natal {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 35px;
+    background: #b5a16c;
+}
+
+/* BOLINHAS DE NATAL */
+.bola-natal {
+    position: absolute;
+    top: 30px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    box-shadow:
+        inset -4px -4px 6px rgba(0,0,0,0.3),
+        inset 3px 3px 5px rgba(255,255,255,0.5),
+        0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* TAMPA DA BOLINHA */
+.bola-natal::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 7px;
+    width: 5px;
+    height: 5px;
+    background: #d6bd75;
+    border-radius: 2px;
+}
+/* NÃO IMPRIMIR OS EFEITOS DE NATAL */
+
+@media print {
+    #efeito-natal {
+        display: none !important;
+    }
+}
+
+/* Configuração original*/
+div#interface {
+    width: 210mm;
+    height: 297mm;
+    background-color: whitesmoke;
+    margin: 0px auto 0px auto;
+    background-image: url("../image/Image_0003.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+div#dataAtualDiv{
+    padding: 20px;
+    margin: 0px 0px 0px 75px;
+}
+header#cabecalho {
+    font-family: 'Calreg', sans-serif;
+    font-size: 12pt;
+    text-align: justify;
+}
+input[type=paci] {
+    width: 450px;
+    height: 15px;
+}
+h1 {
+    font-family: Calibri;
+    font-size: 18pt;
+    text-align: center;
+    margin-bottom: 3px;
+    margin-top: 3px;
+}
+h2 {
+    font-family: Calibri;
+    font-size: 16pt;
+    text-align: center;
+    margin-bottom: 3px;
+    margin-top: 3px;
+}
+p {
+    font-family: Calibri;
+    font-size: 14pt;
+    text-align: justify;
+    margin-bottom: 3px;
+    margin-top: 3px;
+    margin-left: 100px;
+    margin-right: 90px;
+}
+#formulario {
+    padding-left: 100px;
+}
+.c0 {
+    color:#000000
+}
+.c6 {
+    font-weight:600;
+    font-family:"Calibri";
+    font-size: 14pt;
+    text-align: center;
+}
+.dataAtualDiv {
+    font-weight:600;
+    font-family:"Calibri";
+    font-size: 14pt;
+    text-align: center;
+}
+.c31 {
+    margin-left:107.3pt;
+    padding-top:6.9pt;
+    padding-bottom:0pt;
+    line-height:1.0041666666666667;
+    text-align:center;
+    margin-right:122.2pt
+}
+input#print {
+    position: relative;
+    left: 650px;
+}
+input[type="radio"]:checked + label:before {
+    background-color: #0020d7;
+}
+
+const items = document.getElementsByName("item");
+
+for (let i = 0; i < items.length; i++) {
+    items[i].addEventListener("change", function() {
+        console.log("Item selecionado: " + this.value);
+    });
+}
+
+input[type="number"] {
+  width: 9rem; /* ou 80px, 6ch, etc. */
+  box-sizing: border-box;
+}
