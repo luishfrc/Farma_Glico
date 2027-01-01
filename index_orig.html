@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<script src="js/PaginaA4.js"></script>
+<title>Termo Glicosímetro</title>
+        <script type="text/javascript" src="./Glicosimetro_files/b50b7f30-3efc-40a4-958b-47c84a6ef83f" data-awssuidacr="2feb2f8b-c27d-49ac-af93-58ade5e843f7"></script>
+        <link rel="stylesheet" href="chrome-extension://ihcjicgdanjaechkgeegckofjjedodee/app/content-style.css">
+        <script type="text/javascript" src="./Glicosimetro_files/afde4f0c-4096-4aeb-b345-d1aea539851b"></script>
+<style>
+</style>
+</head>
+<body cz-shortcut-listen="true">
+<div id="interface">
+        <header id="cabecalho"><br><br><br><br><br><br><br>
+        <h1>TERMO PARA DISPENSAÇÃO DE GLICOSÍMETROS</h1>
+        <br><br>
+        <h2>
+            <label for="menu">Unidade Básica de Saúde </label>
+                <select id="menu" name="menu">
+                    <option value="opicao1">PEDRO IZZO</option>
+                    <option value="opicao2">DRA ELISABETE IZILDA DULEBA</option>
+                    <option value="opicao3">DRA KATIA KOHLER</option>
+                    <option value="opicao4">PASTOR JOSÉ ROBERTO ROSSI</option>
+                    <option value="opicao5"></option>
+                </select>
+        </h2>
+        <br><br>
+        <p>Declaro que eu <input type="paci" id="nome" name="Paciente" contenteditable="true" placeholder="Nome Completo">,</p>
+        <br>
+        <p>portador do <label for="menu"><label>
+                <select id="menu" name="menu">
+                    <option value="opicao1">CPF</option>
+                    <option value="opicao2">RG</option>
+                    <option value="opicao3">SUS</option>
+                    <option value="opicao5"></option>
+                </select>
+            <input type="number" id="doc" name="doc" placeholder="Números">, data de nascimento <input type="date" id="data-atual">,</p>
+        <br>
+        <p>e diagnóstico de:</p>
+        <br><br><br>
+        <form id="formulario">
+            <label for="">
+                <input type="radio" id="diabeteg" name="diabete" value="diabeteg">
+                <label for="diabeteg">Diabetes gestacional</label>
+            </label><br><br>
+            <label for="">
+                <input type="radio" id="diabete1" name="diabete" value="diabete1">
+                <label for="diabete1">Diabetes Tipo I</label>
+            </label><br><br>
+            <label for="">
+                <input type="radio" id="diabete2" name="diabete" value="diabete2">
+                <label for="diabete2">Diabetes Tipo II (insulino dependente)</label>
+            </label><br><br>
+            <label for="">
+                <input type="radio" id="diabete2n" name="diabete" value="diabete2n">
+                <label for="diabete2n">Diabetes Tipo II (não insulino dependente)</label>
+            </label>
+        </form>
+        <br><br><br><br>
+        <p>Estou ciente que o aparelho para controle de glicemia capilar Accu-Check® modelo Guide nº de série: <input type="number" id="serial" placeholder="Número de Série"> será fornecido pela prefeitura municipal de Barueri como empréstimo. Me comprometo a zelarpela conservação do aparelho evitando quedas e outras avarias. O mesmo será devolvido caso não seja utilizado por mim.</p>
+        <br><br>
+        <p><strong>Assinatura: </strong> ____________________________________________________</p>
+        <!--<div><input id="print" type="button" value="Imprimir" onclick="print()"></div>-->
+          <div id="dataAtualDiv">
+            <table>
+              <tbody>
+                <tr>
+                    <td style="width:30px"><strong>Barueri:</strong></td>
+                    <td style="width:250px" id="dataAtual">30/05/2025</td>
+                </tr>
+              </tbody>
+            </table>
+            <script>
+                // Obter a data atual
+                var dataAtual = new Date();
+                // Formatar a data no formato desejado (DD/MM/YYYY)
+                var dia = String(dataAtual.getDate()).padStart(2, '0');
+                var mes = String(dataAtual.getMonth() + 1).padStart(2, '0'); // Janeiro é 0!
+                var ano = dataAtual.getFullYear();
+                // Criar a string formatada
+                var dataFormatada = dia + '/' + mes + '/' + ano;
+                // Atualizar o conteúdo da célula da tabela
+                document.getElementById("dataAtual").textContent = dataFormatada;
+            </script>
+          </div>
+        <br>
+      </div>
+    </header>
+</div>
+        <!--
+        <div id="efeito-natal"></div>
+        <script src="js/natal.js"></script>
+        -->
+</body>
+</html>
